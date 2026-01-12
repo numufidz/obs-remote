@@ -104,7 +104,7 @@
   let heartbeatInterval
   let isFullScreen
   let isStudioMode
-  let isSceneOnTop = window.localStorage.getItem('isSceneOnTop') || false
+  let layoutMode = parseInt(window.localStorage.getItem('layoutMode') || '0')
   let isVirtualCamActive
   let isIconMode = window.localStorage.getItem('isIconMode') || false
   let isReplaying
@@ -118,9 +118,7 @@
   let isSaveReplay = false
   let isSaveReplayDisabled = false
 
-  $: isSceneOnTop
-    ? window.localStorage.setItem('isSceneOnTop', 'true')
-    : window.localStorage.removeItem('isSceneOnTop')
+  $: window.localStorage.setItem('layoutMode', layoutMode.toString())
 
   $: isIconMode
     ? window.localStorage.setItem('isIconMode', 'true')
@@ -195,7 +193,7 @@
   }
 
   async function switchSceneView () {
-    isSceneOnTop = !isSceneOnTop
+    layoutMode = (layoutMode + 1) % 4
   }
 
   async function startStream () {
@@ -448,12 +446,19 @@
               <span class="icon"><Icon path={mdiBorderVertical} /></span>
             </button>
             <button
-              class:is-light={!isSceneOnTop}
+              class:is-light={layoutMode === 0}
               class="button is-link"
               on:click={switchSceneView}
-              title="Show Scene on Top"
+              title="Change Layout Mode (0-3)"
             >
-              <span class="icon"><Icon path={mdiArrowSplitHorizontal} /></span>
+              <span class="icon">
+                {#if layoutMode === 0}<Icon path={mdiArrowSplitHorizontal} />
+                {:else if layoutMode === 1}<Icon path={mdiArrowSplitHorizontal} style="transform: rotate(180deg)" />
+                {:else if layoutMode === 2}<Icon path={mdiFullscreen} />
+                {:else}<Icon path={mdiFullscreenExit} />
+                {/if}
+              </span>
+              <span class="is-size-7">{layoutMode}</span>
             </button>
             <button
               class:is-light={!editable}
@@ -545,16 +550,32 @@
 <section class="section">
   <div class="container">
     {#if connected}
-      {#if isSceneOnTop}
-        <ProgramPreview {imageFormat} />
+      <!-- Mode 0: Monitor Top, Scenes Bottom -->
+      <!-- Mode 2: Monitor Top (Horizontal Transitions), Scenes Bottom -->
+      {#if layoutMode === 0 || layoutMode === 2}
+        <ProgramPreview {imageFormat} {layoutMode} />
       {/if}
-      <SceneSwitcher
-        bind:scenes
-        buttonStyle={isIconMode ? 'icon' : 'text'}
-        {editable}
-      />
-      {#if !isSceneOnTop}
-        <ProgramPreview {imageFormat} />
+
+      <!-- Mode 1: Scenes Top, Monitor Bottom -->
+      <!-- Mode 3: Scenes Top, Monitor Bottom (Horizontal Transitions) -->
+      {#if layoutMode === 1 || layoutMode === 3}
+        <SceneSwitcher
+          bind:scenes
+          buttonStyle={isIconMode ? 'icon' : 'text'}
+          {editable}
+        />
+      {/if}
+
+      {#if layoutMode === 1 || layoutMode === 3}
+        <ProgramPreview {imageFormat} {layoutMode} />
+      {/if}
+
+      {#if layoutMode === 0 || layoutMode === 2}
+        <SceneSwitcher
+          bind:scenes
+          buttonStyle={isIconMode ? 'icon' : 'text'}
+          {editable}
+        />
       {/if}
       {#each scenes as scene}
         {#if scene.sceneName.indexOf('(switch)') > 0}

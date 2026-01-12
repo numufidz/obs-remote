@@ -138,9 +138,19 @@
   }
   li {
     display: inline-block;
-    min-width: 10rem;
+    min-width: 8rem;
     flex-grow: 1;
   }
+
+  @media screen and (max-width: 768px) {
+    li {
+      min-width: 6rem;
+    }
+    ol {
+      gap: 0.3rem;
+    }
+  }
+
   ol.with-icon {
     justify-content: center;
   }

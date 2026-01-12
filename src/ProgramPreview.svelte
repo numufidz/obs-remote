@@ -3,6 +3,7 @@
   import { obs, sendCommand } from './obs.js'
 
   export let imageFormat = 'jpg'
+  export let layoutMode = 0
 
   let isStudioMode = false
   let programScene = ''
@@ -99,23 +100,112 @@
   }
 </script>
 
-<div class="columns is-centered is-vcentered has-text-centered">
-  {#if isStudioMode}
-    <div class="column">
-      <img bind:this={preview} class="has-background-dark" alt="Preview" />
-    </div>
-    <div class="column is-narrow">
+<div class="monitor-container" class:horizontal={layoutMode === 2 || layoutMode === 3}>
+  {#if isStudioMode && layoutMode === 3}
+    <div class="horizontal-transitions">
       {#each transitions as transition}
-      <button class="button is-fullwidth is-info" style="margin-bottom: .5rem;"
-        on:click={async () => {
-          await sendCommand('SetCurrentSceneTransition', { transitionName: transition.transitionName })
-          await sendCommand('TriggerStudioModeTransition')
-        }}
-        >{transition.transitionName}</button>
+        <button class="button is-info transition-button"
+          on:click={async () => {
+            await sendCommand('SetCurrentSceneTransition', { transitionName: transition.transitionName })
+            await sendCommand('TriggerStudioModeTransition')
+          }}
+          >{transition.transitionName}</button>
       {/each}
     </div>
   {/if}
-  <div class="column">
-    <img bind:this={program} alt="Program"/>
+
+  <div class="columns is-centered is-vcentered has-text-centered is-mobile is-multiline">
+    {#if isStudioMode}
+      <div class="column is-12-mobile is-flex-desktop">
+        <img bind:this={preview} alt="Preview" />
+      </div>
+      
+      {#if layoutMode !== 2 && layoutMode !== 3}
+        <div class="column is-narrow is-12-mobile">
+          <div class="vertical-transitions-inline">
+            {#each transitions as transition}
+            <button class="button is-info transition-button"
+              on:click={async () => {
+                await sendCommand('SetCurrentSceneTransition', { transitionName: transition.transitionName })
+                await sendCommand('TriggerStudioModeTransition')
+              }}
+              >{transition.transitionName}</button>
+            {/each}
+          </div>
+        </div>
+      {/if}
+
+      <div class="column is-12-mobile is-flex-desktop">
+        <img bind:this={program} alt="Program"/>
+      </div>
+    {:else}
+      <div class="column">
+        <img bind:this={program} alt="Program"/>
+      </div>
+    {/if}
   </div>
+
+  {#if isStudioMode && layoutMode === 2}
+    <div class="horizontal-transitions">
+      {#each transitions as transition}
+        <button class="button is-info transition-button"
+          on:click={async () => {
+            await sendCommand('SetCurrentSceneTransition', { transitionName: transition.transitionName })
+            await sendCommand('TriggerStudioModeTransition')
+          }}
+          >{transition.transitionName}</button>
+      {/each}
+    </div>
+  {/if}
 </div>
+
+<style>
+  .monitor-container {
+    margin-bottom: 1rem;
+  }
+  img {
+    width: 100%;
+    display: block;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-radius: 4px;
+  }
+  .horizontal-transitions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+  }
+  .horizontal-transitions button {
+    flex: 1;
+    min-width: 100px;
+    height: 4rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+  .vertical-transitions-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin: 0.5rem 0;
+    align-items: center;
+  }
+  .vertical-transitions-inline button {
+    width: 80%;
+    min-width: 150px;
+    height: 4rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+
+  @media screen and (max-width: 768px) {
+    img {
+      max-height: 200px;
+      object-fit: cover;
+    }
+    .horizontal-transitions button, .vertical-transitions-inline button {
+      height: 3.5rem;
+      font-size: 1.1rem;
+    }
+  }
+</style>

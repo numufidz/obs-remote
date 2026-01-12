@@ -30,13 +30,16 @@
 <style>
   button {
     border: none;
-    height: 4rem;
+    height: 3rem;
     text-align: center;
     width: 100%;
     cursor: pointer;
     background: #3e8ed0 no-repeat center center / cover;
     color: #fff;
     border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: all 0.2s ease;
   }
   button.preview {
     background-color: #00d1b2;
@@ -49,6 +52,18 @@
     width: 192px;
     height: 126px;
   }
+
+  @media screen and (max-width: 768px) {
+    button {
+      height: 2.5rem;
+      font-size: 0.9rem;
+    }
+    button:not(.title) {
+       width: 100%;
+       height: 60px;
+    }
+  }
+
   button.with-icon {
     height: 64px;
     width: 64px;
