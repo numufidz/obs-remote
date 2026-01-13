@@ -32,7 +32,7 @@
     console.log('GetSceneTransitionList', data)
     transitions = data.transitions || []
     // currentTransition = data.currentSceneTransitionName || ''
-    screenshotInterval = setInterval(getScreenshot, 1000)
+    screenshotInterval = setInterval(getScreenshot, 500)
   })
 
   onDestroy(() => {
@@ -76,8 +76,8 @@
     let data = await sendCommand('GetSourceScreenshot', {
       sourceName: programScene,
       imageFormat,
-      imageWidth: 960,
-      imageHeight: 540
+      imageWidth: 480,
+      imageHeight: 270
     })
     if (data && data.imageData && program) {
       program.src = data.imageData
