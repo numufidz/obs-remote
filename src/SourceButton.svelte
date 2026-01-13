@@ -29,23 +29,39 @@
 
 <style>
   button {
-    border: none;
+    border: 1px solid #444444;
     height: 3rem;
     text-align: center;
     width: 100%;
     cursor: pointer;
-    background: #3e8ed0 no-repeat center center / cover;
-    color: #fff;
-    border-radius: 5px;
+    background: #2d2d2d;
+    color: #eeeeee;
+    border-radius: 4px;
     font-size: 1.1rem;
-    font-weight: bold;
-    transition: all 0.2s ease;
+    font-weight: 500;
+    transition: all 0.1s ease;
+  }
+  button:hover {
+    background-color: #3d3d3d;
+  }
+  button:active {
+    background-color: #4d4d4d;
   }
   button.preview {
-    background-color: #00d1b2;
+    background-color: #4a90e2;
+    border-color: #5aa0f2;
+    color: #ffffff;
+  }
+  button.preview:hover {
+    background-color: #5aa0f2;
   }
   button.program {
-    background-color: #f14668;
+    background-color: #d32f2f;
+    border-color: #e33f3f;
+    color: #ffffff;
+  }
+  button.program:hover {
+    background-color: #e33f3f;
   }
   button:not(.title) {
     padding: 0;
@@ -60,7 +76,7 @@
     }
     button:not(.title) {
        width: 100%;
-       height: 60px;
+       height: 80px;
     }
   }
 

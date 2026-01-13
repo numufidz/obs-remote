@@ -343,7 +343,7 @@
   <title>OBS-web remote control</title>
 </svelte:head>
 
-<nav class="navbar is-primary" aria-label="main navigation">
+<nav class="navbar" aria-label="main navigation">
   <div class="navbar-brand">
     <a class="navbar-item is-size-4 has-text-weight-bold" href="/">
       <img src="favicon.png" alt="OBS-web" class="rotate" /></a
@@ -446,16 +446,16 @@
               </button>
             {/if}
             <button
-              class:is-light={!isStudioMode}
-              class="button is-link"
+              class:is-danger={isStudioMode}
+              class="button"
               on:click={toggleStudioMode}
               title="Toggle Studio Mode"
             >
               <span class="icon"><Icon path={mdiBorderVertical} /></span>
             </button>
             <button
-              class:is-light={layoutMode === 0}
-              class="button is-link"
+              class:is-danger={layoutMode !== 0}
+              class="button"
               on:click={switchSceneView}
               title="Change Layout Mode (0-3)"
             >
@@ -469,8 +469,8 @@
               <span class="is-size-7">{layoutMode}</span>
             </button>
             <button
-              class:is-light={!editable}
-              class="button is-link"
+              class:is-danger={editable}
+              class="button"
               title="Edit Scenes"
               on:click={() => (editable = !editable)}
             >
@@ -479,8 +479,8 @@
               </span>
             </button>
             <button
-              class:is-light={!isIconMode}
-              class="button is-link"
+              class:is-danger={isIconMode}
+              class="button"
               title="Show Scenes as Icons"
               on:click={() => (isIconMode = !isIconMode)}
             >
@@ -493,9 +493,8 @@
               </span>
             </button>
             <button
-              class:is-light={!isReplaying}
-              class:is-danger={replayError}
-              class="button is-link"
+              class:is-danger={isReplaying || replayError}
+              class="button"
               title="Toggle Replay Buffer"
               on:click={toggleReplay}
             >
@@ -507,8 +506,8 @@
               {#if replayError}<span>{replayError}</span>{/if}
             </button>
             <button
-              class:is-light={!isSaveReplay}
-              class="button is-link"
+              class:is-success={isSaveReplay}
+              class="button"
               title="Save Replay Buffer"
               on:click={() => {
                 if (!isSaveReplayDisabled) {
@@ -540,8 +539,8 @@
           {/if}
           <!-- svelte-ignore a11y-missing-attribute -->
           <button
-            class:is-light={!isFullScreen}
-            class="button is-link"
+            class:is-danger={isFullScreen}
+            class="button"
             on:click={toggleFullScreen}
             title="Toggle Fullscreen"
           >

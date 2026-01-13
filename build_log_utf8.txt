@@ -1,0 +1,197 @@
+﻿
+> obs-web@1.0.0 build
+> vite build
+
+[36mvite v7.3.0 [32mbuilding ssr environment for production...[36m[39m
+transforming...
+node.exe : 07.47.51 [vite-plugin-
+svelte] src/routes/+page.svelte:6
+36:12 A form label must be associ
+ated with a control
+At line:1 char:1
++ & "C:\Program Files\nodejs/node
+.exe" "C:\Program Files\nodejs/no
+de_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~
+    + CategoryInfo          : No 
+   tSpecified: (07.47.51 [vite-  
+  ... with a control:String) [   
+ ], RemoteException
+    + FullyQualifiedErrorId : Na 
+   tiveCommandError
+ 
+https://svelte.dev/e/a11y_label_h
+as_associated_control
+634:         <div class="field is
+-grouped is-grouped-multiline">
+635:           <p class="control 
+is-expanded">
+636:             <label class="la
+bel is-small">OBS Address (Host:P
+ort)</label>
+                                 
+                                 
+            ^
+637:             <input
+638:               id="host"
+07.47.51 [vite-plugin-svelte] src
+/routes/+page.svelte:647:12 A for
+m label must be associated with a
+ control
+https://svelte.dev/e/a11y_label_h
+as_associated_control
+645:           </p>
+646:           <p class="control 
+is-expanded">
+647:             <label class="la
+bel is-small">Password (Opsional)
+</label>
+                                 
+                                 
+        ^
+648:             <input
+649:               id="password"
+[33mnode_modules/@sveltejs/kit/s
+rc/runtime/client/client.js (328:
+15): "fork" is not exported by "n
+ode_modules/svelte/src/index-serv
+er.js", imported by "node_modules
+/@sveltejs/kit/src/runtime/client
+/client.js".[39m
+[33mnode_modules/@sveltejs/kit/s
+rc/runtime/client/client.js (333:
+26): "fork" is not exported by "n
+ode_modules/svelte/src/index-serv
+er.js", imported by "node_modules
+/@sveltejs/kit/src/runtime/client
+/client.js".[39m
+[32mΓ£ô[39m 196 modules transformed.
+rendering chunks...
+[36mvite v7.3.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+07.48.06 [vite-plugin-svelte] src
+/routes/+page.svelte:636:12 A for
+m label must be associated with a
+ control
+https://svelte.dev/e/a11y_label_h
+as_associated_control
+634:         <div class="field is
+-grouped is-grouped-multiline">
+635:           <p class="control 
+is-expanded">
+636:             <label class="la
+bel is-small">OBS Address (Host:P
+ort)</label>
+                                 
+                                 
+            ^
+637:             <input
+638:               id="host"
+07.48.06 [vite-plugin-svelte] src
+/routes/+page.svelte:647:12 A for
+m label must be associated with a
+ control
+https://svelte.dev/e/a11y_label_h
+as_associated_control
+645:           </p>
+646:           <p class="control 
+is-expanded">
+647:             <label class="la
+bel is-small">Password (Opsional)
+</label>
+                                 
+                                 
+        ^
+648:             <input
+649:               id="password"
+[33mnode_modules/@sveltejs/kit/s
+rc/runtime/client/client.js (327:
+15): "fork" is not exported by "n
+ode_modules/svelte/src/index-clie
+nt.js", imported by "node_modules
+/@sveltejs/kit/src/runtime/client
+/client.js".[39m
+[33mnode_modules/@sveltejs/kit/s
+rc/runtime/client/client.js (332:
+26): "fork" is not exported by "n
+ode_modules/svelte/src/index-clie
+nt.js", imported by "node_modules
+/@sveltejs/kit/src/runtime/client
+/client.js".[39m
+[32mΓ£ô[39m 192 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m.svelte-kit/output/client/[22m[32m_app/version.json                          [39m[1m[2m  0.03 kB[22m[1m[22m[2m Γöé gzip:  0.05 kB[22m
+[2m.svelte-kit/output/client/[22m[32m.vite/manifest.json                        [39m[1m[2m  0.30 kB[22m[1m[22m[2m Γöé gzip:  0.19 kB[22m
+[2m.svelte-kit/output/client/[22m[35m_app/immutable/assets/bundle.UR8zHgWA.css  [39m[1m[2m 62.66 kB[22m[1m[22m[2m Γöé gzip:  8.87 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/bundle.DVSt5wFD.js          [39m[1m[2m123.39 kB[22m[1m[22m[2m Γöé gzip: 43.49 kB[22m
+[32mΓ£ô built in 12.83s[39m
+[2m.svelte-kit/output/server/[22m[32m.vite/manifest.json                         [39m[1m[2m 2.99 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[35m_app/immutable/assets/_page.Dng-kUs7.css    [39m[1m[2m 2.58 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[35m_app/immutable/assets/_layout.2Z2VP6sE.css  [39m[1m[2m60.07 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/pages/_layout.js                    [39m[1m[2m 0.05 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/fallbacks/layout.svelte.js          [39m[1m[2m 0.10 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/equality.js                          [39m[1m[2m 0.19 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/environment.js                       [39m[1m[2m 0.29 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36minternal.js                                 [39m[1m[2m 0.32 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/utils.js                             [39m[1m[2m 0.63 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/fallbacks/error.svelte.js           [39m[1m[2m 0.65 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/context.js                           [39m[1m[2m 1.16 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/exports.js                           [39m[1m[2m 3.06 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/shared.js                            [39m[1m[2m 7.24 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/index.js                             [39m[1m[2m 7.89 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mremote-entry.js                             [39m[1m[2m 8.52 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/pages/_page.svelte.js               [39m[1m[2m20.68 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/internal.js                          [39m[1m[2m23.63 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mindex.js                                    [39m[1m[2m56.06 kB[22m[1m[22m
+[32mΓ£ô built in 28.75s[39m
+
+Run npm run preview to preview your production build locally.
+
+> Using @sveltejs/adapter-static
+[31merror during build:
+Error: EPERM, Permission denied: 
+\\?\D:\Program\Antigravity\obs-we
+b\public '\\?\D:\Program\Antigrav
+ity\obs-web\public'
+    at Object.rmSync (node:fs:123
+6:18)
+    at Object.rimraf (file:///D:/
+Program/Antigravity/obs-web/node_
+modules/@sveltejs/kit/src/utils/f
+ilesystem.js:21:5)
+    at adapt (file:///D:/Program/
+Antigravity/obs-web/node_modules/
+@sveltejs/adapter-static/index.js
+:62:12)
+    at adapt (file:///D:/Program/
+Antigravity/obs-web/node_modules/
+@sveltejs/kit/src/core/adapt/inde
+x.js:41:8)
+    at finalise (file:///D:/Progr
+am/Antigravity/obs-web/node_modul
+es/@sveltejs/kit/src/exports/vite
+/index.js:1326:13)
+    at async Object.handler (file
+:///D:/Program/Antigravity/obs-we
+b/node_modules/@sveltejs/kit/src/
+exports/vite/index.js:1357:5)
+    at async PluginDriver.hookPar
+allel (file:///D:/Program/Antigra
+vity/obs-web/node_modules/rollup/
+dist/es/shared/node-entry.js:2233
+2:17)
+    at async Object.close (file:/
+//D:/Program/Antigravity/obs-web/
+node_modules/rollup/dist/es/share
+d/node-entry.js:23348:13)
+    at async buildEnvironment (fi
+le:///D:/Program/Antigravity/obs-
+web/node_modules/vite/dist/node/c
+hunks/config.js:33554:15)
+    at async Object.build (file:/
+//D:/Program/Antigravity/obs-web/
+node_modules/vite/dist/node/chunk
+s/config.js:33899:19)[39m

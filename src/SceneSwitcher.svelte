@@ -129,8 +129,8 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: .5rem;
-    margin-bottom: 2rem;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
   }
   ol.column {
     flex-direction: column;

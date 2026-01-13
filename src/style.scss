@@ -1,13 +1,93 @@
 @charset "utf-8";
 
-@use 'bulma/sass' as * with (
-  $footer-padding: 3rem 1.5rem
-);
+@use 'bulma/sass' as * with ($footer-padding: 2rem 1.5rem,
+
+  $primary: #4a90e2,
+  $link: #4a90e2,
+  $info: #4a90e2,
+  $success: #2e7d32,
+  $warning: #fbc02d,
+  $danger: #d32f2f,
+
+  $scheme-main: #1c1c1c,
+  $text: #eeeeee);
+
+html {
+  background-color: #171717;
+  color: #eeeeee;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.navbar {
+  border-bottom: 1px solid #444444;
+}
+
+.button {
+  &.is-primary {
+    background-color: #4a90e2;
+    border-color: transparent;
+  }
+
+  &.is-danger {
+    background-color: #d32f2f;
+    border-color: transparent;
+  }
+}
+
+.notification {
+  background-color: #2d2d2d;
+  color: #eeeeee;
+  border: 1px solid #444444;
+}
+
+.navbar,
+.navbar-menu,
+.navbar-item,
+.navbar-link {
+  background-color: #2d2d2d !important;
+  color: #eeeeee !important;
+}
+
+.section {
+  background-color: #171717;
+}
+
+.select select,
+.input {
+  background-color: #2d2d2d !important;
+  color: #eeeeee !important;
+  border-color: #444444 !important;
+
+  &:hover {
+    border-color: #555555 !important;
+  }
+}
+
+.select:not(.is-multiple):not(.is-loading)::after {
+  border-color: #eeeeee;
+}
+
+.footer {
+  background-color: #2d2d2d !important;
+  color: #eeeeee !important;
+  border-top: 1px solid #444444;
+  margin-top: 3rem;
+  padding: 2rem 1.5rem;
+}
+
+.footer strong,
+.footer a {
+  color: #4a90e2;
+}
 
 @keyframes rotating {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
