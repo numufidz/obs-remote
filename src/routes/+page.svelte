@@ -92,6 +92,9 @@
     if (window.localStorage.getItem('obsAddress')) {
       // If we have a saved address, use that
       address = window.localStorage.getItem('obsAddress')
+    } else {
+      // Default to current hostname (IP) with OBS default port
+      address = `ws://${window.location.hostname}:4455`
     }
 
     // Export the sendCommand() function to the window object
@@ -194,6 +197,11 @@
 
   async function switchSceneView () {
     layoutMode = (layoutMode + 1) % 4
+  }
+
+  async function quickConnect () {
+    address = `ws://${window.location.hostname}:4455`
+    await connect()
   }
 
   async function startStream () {
@@ -623,8 +631,9 @@
       <p>To get started, enter your OBS host:port below and click "connect".</p>
 
       <form on:submit|preventDefault={connect}>
-        <div class="field is-grouped">
+        <div class="field is-grouped is-grouped-multiline">
           <p class="control is-expanded">
+            <label class="label is-small" for="host">OBS Address (Host:Port)</label>
             <input
               id="host"
               bind:value={address}
@@ -633,17 +642,33 @@
               autocomplete=""
               placeholder="ws://localhost:4455"
             />
+          </p>
+          <p class="control is-expanded">
+            <label class="label is-small" for="password">Password (Opsional)</label>
             <input
               id="password"
               bind:value={password}
               class="input"
               type="password"
               autocomplete="current-password"
-              placeholder="password (leave empty if you have disabled authentication)"
+              placeholder="Kosongkan jika tidak ada password"
             />
           </p>
+        </div>
+        <div class="field">
           <p class="control">
-            <button class="button is-success">Connect</button>
+            <button class="button is-success is-fullwidth has-text-weight-bold">Hubungkan (Connect)</button>
+          </p>
+        </div>
+        <div class="field">
+          <p class="control">
+            <button 
+              type="button" 
+              class="button is-info is-light is-fullwidth" 
+              on:click={quickConnect}
+            >
+              Koneksi Cepat (Quick Connect)
+            </button>
           </p>
         </div>
       </form>
