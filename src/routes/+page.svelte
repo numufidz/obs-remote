@@ -25,7 +25,10 @@
     mdiMotionPlayOutline,
     mdiMotionPlay,
     mdiContentSaveMoveOutline,
-    mdiContentSaveCheckOutline
+    mdiContentSaveCheckOutline,
+    mdiMonitorScreenshot,
+    mdiMonitorEye,
+    mdiCctv
   } from '@mdi/js'
   import Icon from 'mdi-svelte'
   import { compareVersions } from 'compare-versions'
@@ -120,8 +123,10 @@
   let imageFormat = 'jpg'
   let isSaveReplay = false
   let isSaveReplayDisabled = false
+  let previewMode = parseInt(window.localStorage.getItem('previewMode') || '2')
 
   $: window.localStorage.setItem('layoutMode', layoutMode.toString())
+  $: window.localStorage.setItem('previewMode', previewMode.toString())
 
   $: isIconMode
     ? window.localStorage.setItem('isIconMode', 'true')
@@ -197,6 +202,10 @@
 
   async function switchSceneView () {
     layoutMode = (layoutMode + 1) % 4
+  }
+
+  async function switchPreviewMode () {
+    previewMode = previewMode === 3 ? 1 : previewMode + 1
   }
 
   async function quickConnect () {
@@ -523,6 +532,20 @@
               </span>
               {#if replayError}<span>{replayError}</span>{/if}
             </button>
+            <button
+              class:is-danger={previewMode !== 1}
+              class="button"
+              on:click={switchPreviewMode}
+              title="Change Preview Quality (1:High, 2:Med, 3:Low)"
+            >
+              <span class="icon">
+                {#if previewMode === 1}<Icon path={mdiMonitorEye} />
+                {:else if previewMode === 2}<Icon path={mdiMonitorScreenshot} />
+                {:else}<Icon path={mdiCctv} />
+                {/if}
+              </span>
+              <span class="is-size-7">{previewMode === 1 ? 'H' : previewMode === 2 ? 'M' : 'L'}</span>
+            </button>
             <ProfileSelect />
             <SceneCollectionSelect />
             <button
@@ -560,7 +583,7 @@
       <!-- Mode 0: Monitor Top, Scenes Bottom -->
       <!-- Mode 2: Monitor Top (Horizontal Transitions), Scenes Bottom -->
       {#if layoutMode === 0 || layoutMode === 2}
-        <ProgramPreview {imageFormat} {layoutMode} />
+        <ProgramPreview {imageFormat} {layoutMode} {previewMode} />
       {/if}
 
       <!-- Mode 1: Scenes Top, Monitor Bottom -->
@@ -574,7 +597,7 @@
       {/if}
 
       {#if layoutMode === 1 || layoutMode === 3}
-        <ProgramPreview {imageFormat} {layoutMode} />
+        <ProgramPreview {imageFormat} {layoutMode} {previewMode} />
       {/if}
 
       {#if layoutMode === 0 || layoutMode === 2}

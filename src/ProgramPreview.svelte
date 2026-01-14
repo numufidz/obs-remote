@@ -4,6 +4,7 @@
 
   export let imageFormat = 'jpg'
   export let layoutMode = 0
+  export let previewMode = 2 // 1: High, 2: Medium, 3: Low
 
   let isStudioMode = false
   let programScene = ''
@@ -14,6 +15,14 @@
   let screenshotInterval
   let transitions = []
   // let currentTransition = ''
+
+  const modes = {
+    1: { interval: 1000, width: 960, height: 540 },
+    2: { interval: 500, width: 480, height: 270 },
+    3: { interval: 250, width: 240, height: 135 }
+  }
+
+  $: currentMode = modes[previewMode] || modes[2]
 
   onMount(async () => {
     let data
@@ -32,15 +41,20 @@
     console.log('GetSceneTransitionList', data)
     transitions = data.transitions || []
     // currentTransition = data.currentSceneTransitionName || ''
-    screenshotInterval = setInterval(getScreenshot, 500)
+    // Interval will be managed by reactive statement below
   })
+
+  $: if (programScene || previewScene) {
+    clearInterval(screenshotInterval)
+    screenshotInterval = setInterval(getScreenshot, currentMode.interval)
+  }
 
   onDestroy(() => {
     clearInterval(screenshotInterval)
   })
 
   // eslint-disable-next-line
-  $: getScreenshot(), programScene, previewScene
+  // $: getScreenshot(), programScene, previewScene // Replaced by the reactive statement above
 
   obs.on('StudioModeStateChanged', async (data) => {
     console.log('StudioModeStateChanged', data.studioModeEnabled)
@@ -76,8 +90,8 @@
     let data = await sendCommand('GetSourceScreenshot', {
       sourceName: programScene,
       imageFormat,
-      imageWidth: 480,
-      imageHeight: 270
+      imageWidth: currentMode.width,
+      imageHeight: currentMode.height
     })
     if (data && data.imageData && program) {
       program.src = data.imageData
@@ -88,8 +102,8 @@
         data = await sendCommand('GetSourceScreenshot', {
           sourceName: previewScene,
           imageFormat,
-          imageWidth: 960,
-          imageHeight: 540
+          imageWidth: currentMode.width,
+          imageHeight: currentMode.height
         })
       }
       if (data && data.imageData && preview) {
