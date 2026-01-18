@@ -712,6 +712,7 @@
   </div>
 </section>
 
+{#if !connected}
 <footer class="footer">
   <div class="content has-text-centered">
     <p>
@@ -724,3 +725,4 @@
     </p>
   </div>
 </footer>
+{/if}

@@ -116,7 +116,7 @@
         isProgram={programScene === scene.sceneName}
         isPreview={previewScene === scene.sceneName}
         buttonStyle={buttonStyle}
-        icon={sceneIcons[scene.sceneName] || `#${Math.floor(Math.random() * 16777215).toString(16)}`}
+        icon={sceneIcons[scene.sceneName] || '#cccccc'}
       />
     </li>
     {/each}

@@ -9,9 +9,16 @@
   import { createEventDispatcher } from 'svelte'
   const dispatch = createEventDispatcher()
 
-  $: style = icon.startsWith('#')
+  // Determine if icon is a color, URL, or emoji/text
+  $: isColor = icon.startsWith('#')
+  $: isUrl = icon.startsWith('http://') || icon.startsWith('https://')
+  $: isEmoji = !isColor && !isUrl
+  
+  $: style = isColor
     ? `background-color: ${icon};`
-    : `background-image: url(${icon});`
+    : isUrl
+    ? `background-image: url(${icon});`
+    : ''
 </script>
 
 <button
@@ -24,7 +31,11 @@
   title={name}
   >
   {#if img}<img src={img} alt={name} class="thumbnail" />{/if}
-  {#if buttonStyle !== 'icon'}{name}{/if}
+  {#if buttonStyle === 'icon' && isEmoji}
+    <span class="emoji-icon">{icon}</span>
+  {:else if buttonStyle !== 'icon'}
+    {name}
+  {/if}
 </button>
 
 <style>
@@ -48,12 +59,12 @@
     background-color: #4d4d4d;
   }
   button.preview {
-    background-color: #4a90e2;
-    border-color: #5aa0f2;
+    background-color: #2d8f2d;
+    border-color: #3da03d;
     color: #ffffff;
   }
   button.preview:hover {
-    background-color: #5aa0f2;
+    background-color: #3da03d;
   }
   button.program {
     background-color: #d32f2f;
@@ -100,6 +111,12 @@
     height: 12px;
     border-radius: 50%;
     box-shadow: 1px 1px 5px gray;
+  }
+  .emoji-icon {
+    font-size: 2.5rem;
+    line-height: 64px;
+    display: block;
+    text-align: center;
   }
   .thumbnail {
     display: block;
