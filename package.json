@@ -20,7 +20,7 @@
     "eslint-plugin-svelte": "^3.13.1",
     "mdi-svelte": "^1.1.2",
     "neostandard": "^0.12.2",
-    "obs-websocket-js": "^5.0.6",
+    "obs-websocket-js": "^5.0.7",
     "sass": "^1.94.2",
     "svelte": "^5.41.1",
     "svelte-eslint-parser": "^1.4.1",
