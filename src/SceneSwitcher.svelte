@@ -84,6 +84,16 @@
       }
     }
   }
+  function sceneDoubleClickHandler (scene) {
+    return async function () {
+      if (isStudioMode) {
+        // First set it as preview just in case (though it should be already from the first click)
+        await sendCommand('SetCurrentPreviewScene', { sceneName: scene.sceneName })
+        // Then trigger transition
+        await sendCommand('TriggerStudioModeTransition')
+      }
+    }
+  }
 
   function onNameChange (event) {
     sendCommand('SetSceneName', { sceneName: event.target.title, newSceneName: event.target.value })
@@ -113,8 +123,10 @@
     <li>
       <SourceButton name={scene.sceneName}
         on:click={sceneClicker(scene)}
+        on:dblclick={sceneDoubleClickHandler(scene)}
         isProgram={programScene === scene.sceneName}
         isPreview={previewScene === scene.sceneName}
+        isStudioMode={isStudioMode}
         buttonStyle={buttonStyle}
         icon={sceneIcons[scene.sceneName] || '#cccccc'}
       />
